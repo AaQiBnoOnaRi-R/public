@@ -1,0 +1,268 @@
+/* Minimal hero styles + overlays + navbar tweaks */
+.hero-section {
+	position: relative;
+ 	min-height: 60vh;
+ 	display: flex;
+ 	align-items: center;
+    /* control background darkness here (0.0 - 1.0) */
+    --hero-darkness: 0.55;
+
+    /* fallback if the browser doesn't support filter on background layers */
+    --hero-contrast: 0.96;
+	/* add extra top padding so fixed navbar doesn't overlap content; reduced for denser layout */
+	padding: 3.2rem 0 1.4rem 0;
+ 	overflow: hidden;
+}
+
+/* Darken overlay so background image reads better against light theme */
+
+/* Dedicated overlay element placed between background layers and content */
+.hero-overlay {
+	position: absolute;
+	inset: 0;
+	/* Stronger dark tint at the top fading downwards so text is always readable */
+	background: linear-gradient(
+		to bottom,
+		rgba(0,0,0,0.72) 0%,
+		rgba(0,0,0,0.56) 18%,
+		rgba(0,0,0,0.32) 40%,
+		rgba(0,0,0,0.18) 65%,
+		rgba(0,0,0,0.08) 85%,
+		rgba(0,0,0,0) 100%
+	), rgba(255,255,255,0.02); /* subtle white tint on top of dark gradient */
+	z-index: 1;
+	pointer-events: none;
+}
+
+/* Ensure content renders above overlays */
+.hero-section > .container,
+.hero-section .hero-inner {
+	position: relative;
+	z-index: 3;
+}
+
+/* Hero text styles */
+.hero-heading {
+	color: #ffffff;
+	font-size: 52px;
+	font-weight: 900;
+	letter-spacing: 0.6px;
+	line-height: 1.03;
+}
+.hero-subtext {
+	color: rgba(255,255,255,0.92);
+	font-size: 1.125rem;
+	max-width: 36rem;
+}
+.hero-cta {
+	padding: 1.05rem 2.4rem;
+	font-size: 1.15rem;
+}
+
+@media (max-width: 991px) {
+	.hero-heading { font-size: 40px; }
+}
+@media (max-width: 575px) {
+	.hero-heading { font-size: 28px; }
+	.hero-subtext { font-size: 1rem; }
+	.hero-cta { padding: 0.9rem 1.6rem; font-size: 1rem; }
+}
+
+
+/* Background image layers used by the hero slider */
+.hero-bg-layer {
+	position: absolute;
+	inset: 0;
+	background-size: cover;
+	/* center images for balanced cropping */
+	background-position: center center;
+	background-repeat: no-repeat;
+	/* use a slightly slower, smooth bezier for a nicer crossfade */
+	transition: opacity 900ms cubic-bezier(.2,.8,.2,1);
+	z-index: 0;
+	opacity: 1;
+	will-change: opacity;
+	/* help the browser use the GPU for smoother fades */
+	transform: translateZ(0);
+	pointer-events: none;
+	/* darken the background image itself for better legibility */
+	filter: brightness(var(--hero-darkness)) contrast(var(--hero-contrast));
+	transition: opacity 900ms cubic-bezier(.2,.8,.2,1), filter 320ms ease;
+}
+/* current slide sits beneath the prev slide; prev sits above and fades out */
+.hero-bg-layer.current { z-index: 0; opacity: 1; }
+.hero-bg-layer.prev { z-index: 1; opacity: 1; }
+.hero-bg-layer.fade-out { opacity: 0; }
+
+/* Background slide animations synchronized with the pane slider */
+/* Background crossfade: fade the prev layer out, revealing the current layer beneath */
+.hero-bg-layer.current.entering {
+	/* fade current in (in case it was briefly invisible) */
+	animation: bgFadeIn 900ms cubic-bezier(.2,.8,.2,1) both;
+	z-index: 0;
+}
+.hero-bg-layer.prev.exiting {
+	/* animate previous out to reveal the current image */
+	animation: bgFadeOut 900ms cubic-bezier(.2,.8,.2,1) both;
+	z-index: 1;
+}
+
+@keyframes bgFadeOut {
+	from { opacity: 1; }
+	to { opacity: 0; }
+}
+@keyframes bgFadeIn {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+
+/* Pane slider: right-side image sliding animation */
+.pane-slider {
+	position: relative;
+	width: 100%;
+	height: 440px;
+	/* ensure pane sits above the overlay so it is not dimmed */
+	z-index: 4;
+}
+.pane-slider .pane-img {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	will-change: transform, opacity;
+	/* Pane images should NOT be darkened by CSS filters - show at full brightness */
+	filter: none;
+	transition: transform 900ms cubic-bezier(.2,.8,.2,1), opacity 600ms ease;
+}
+
+/* Default states */
+.pane-slider .pane-current {
+	transform: translateX(0%);
+	z-index: 2;
+	opacity: 1;
+}
+.pane-slider .pane-prev {
+	transform: translateX(0%);
+	z-index: 3;
+	opacity: 1;
+}
+
+/* Animations use keyframes so the element can animate on mount */
+@keyframes slideInFromRight {
+	from { transform: translateX(100%); }
+	to { transform: translateX(0%); }
+}
+@keyframes slideOutToLeft {
+	from { transform: translateX(0%); opacity: 1; }
+	to { transform: translateX(-100%); opacity: 0; }
+}
+
+.pane-slider .pane-current.entering {
+	animation: slideInFromRight 900ms cubic-bezier(.2,.8,.2,1) forwards;
+}
+.pane-slider .pane-prev.exiting {
+	animation: slideOutToLeft 900ms cubic-bezier(.2,.8,.2,1) forwards;
+}
+
+/* Small responsive tweak for the pane height */
+@media (max-width: 767px) {
+		.pane-slider { height: 300px; }
+}
+
+/* Navbar styles for transparent header over hero, and solid on scroll */
+.navbar-transparent {
+  /* Use a dark background so header links are visible over the hero */
+  background: rgba(0, 0, 0, 0.505) !important;
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  transition: background-color 220ms ease, box-shadow 220ms ease, transform 220ms ease;
+}
+
+.scrolled-navbar {
+	background: rgba(0,0,0,0.95) !important;
+	position: fixed !important;
+	top: 0;
+	left: 0;
+	right: 0;
+	z-index: 50;
+	box-shadow: 0 6px 20px rgba(16,24,40,0.14);
+}
+
+/* Nav link sizing (increased as requested) */
+/* Desktop navbar links - WHITE */
+.navbar-transparent .nav-link {
+	font-size: 1.25rem; /* increased size */
+	padding: 0.6rem 1rem;
+	font-weight: 600;
+	color: #fff !important;
+	transition: color 140ms ease, transform 140ms ease;
+}
+
+.navbar-transparent .nav-link:hover,
+.navbar-transparent .nav-link:focus {
+	color: #e6f2ff !important;
+	transform: translateY(-1px);
+}
+
+/* Mobile sidebar links - BLACK (in offcanvas) */
+.offcanvas .nav-link {
+	color: #1a1a1a !important;
+}
+
+.offcanvas .nav-link:hover,
+.offcanvas .nav-link:focus {
+	color: #1b78ce !important;
+}
+
+/* Hero button glow */
+.glow-btn {
+	background: #1B78CE;
+	color: #fff;
+	border: none;
+	border-radius: 999px;
+	padding: 0.95rem 1.8rem;
+	font-size: 1.05rem;
+	font-weight: 700;
+	box-shadow: 0 12px 28px rgba(27,120,206,0.16);
+	position: relative;
+	z-index: 3;
+	transition: transform 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
+}
+
+.glow-btn::after {
+	content: '';
+	position: absolute;
+	inset: -10px;
+	border-radius: 999px;
+	/* darker, deeper blue glow */
+	background: radial-gradient(circle at center, rgba(11,64,108,0.32), rgba(11,64,108,0.14) 40%, transparent 60%);
+	filter: blur(14px);
+	opacity: 1;
+	z-index: 2;
+	transition: opacity 200ms ease, transform 200ms ease;
+	pointer-events: none;
+}
+
+.glow-btn:hover,
+.glow-btn:focus {
+	transform: translateY(-3px);
+	box-shadow: 0 28px 64px rgba(11,64,108,0.32);
+}
+
+.glow-btn:hover::after,
+.glow-btn:focus::after {
+	opacity: 1;
+	transform: scale(1.02);
+}
+
+/* Small responsive tweak */
+@media (max-width: 767px) {
+	.hero-section { min-height: 48vh; }
+	.nav-link { font-size: 1rem; }
+}
+

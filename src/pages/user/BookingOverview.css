@@ -1,0 +1,130 @@
+.booking-overview-page {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.booking-overview-page h1 {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.booking-overview-page h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 1rem;
+}
+
+/* Overview Card */
+.overview-card {
+    background: #F2F9FF !important;
+    border: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
+}
+
+.overview-card .card-body {
+    padding: 2rem;
+}
+
+/* Package Details */
+.package-details p,
+.price-details p {
+    margin-bottom: 0.5rem;
+}
+
+.package-details strong,
+.price-details strong {
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+/* Passengers Table */
+.passengers-table {
+    background: white;
+}
+
+.passengers-table thead {
+    background: #e3f2fd;
+}
+
+.passengers-table thead th {
+    font-weight: 600;
+    color: #1976d2;
+    border-bottom: 2px solid #1976d2;
+    padding: 1rem;
+    font-size: 0.95rem;
+}
+
+.passengers-table tbody td {
+    padding: 1rem;
+    vertical-align: middle;
+    color: #555;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.passengers-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.passengers-table tbody tr:hover {
+    background: #f5f5f5;
+}
+
+.passengers-table a {
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.passengers-table a:hover {
+    text-decoration: underline;
+}
+
+/* Action Buttons */
+.d-flex.gap-3 {
+    gap: 1rem !important;
+}
+
+.btn-lg {
+    padding: 0.75rem 2.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: #1976d2;
+    border: none;
+}
+
+.btn-primary:hover {
+    background: #1565c0;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(25, 118, 210, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .overview-card .card-body {
+        padding: 1rem;
+    }
+
+    .passengers-table {
+        font-size: 0.85rem;
+    }
+
+    .passengers-table thead th,
+    .passengers-table tbody td {
+        padding: 0.75rem 0.5rem;
+    }
+
+    .d-flex.gap-3 {
+        flex-direction: column;
+    }
+
+    .d-flex.gap-3 button {
+        width: 100%;
+    }
+}

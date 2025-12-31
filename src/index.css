@@ -1,0 +1,11 @@
+/* Prevent horizontal scroll caused by full-bleed elements or small rounding issues */
+html, body {
+	overflow-x: hidden;
+}
+
+/* Small safety: ensure all images and media do not exceed their containers */
+img, video {
+	max-width: 100%;
+	height: auto;
+}
+

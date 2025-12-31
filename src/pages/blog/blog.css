@@ -1,0 +1,75 @@
+/* Blog list styles */
+.blog-hero {
+  background: linear-gradient(135deg, rgba(11,92,180,0.95), rgba(20,132,215,0.95));
+  color: white;
+  padding: 48px 0;
+  border-radius: 12px;
+  margin-bottom: 28px;
+}
+.blog-hero .container {
+  max-width: 1100px;
+}
+.blog-hero h1 {
+  font-size: 2.25rem;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+.blog-hero p { opacity: 0.95; margin-bottom: 0; }
+
+.blogs-grid { gap: 1.5rem; }
+
+.blog-card-custom {
+  border: none;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+.blog-card-custom:hover { transform: translateY(-6px); box-shadow: 0 14px 40px rgba(13,110,253,0.12); }
+
+.blog-card-img {
+  height: 220px;
+  width: 100%;
+  object-fit: cover;
+  display: block;
+}
+.blog-card-top {
+  position: relative;
+}
+.blog-card-top::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: 0; height: 60%;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.45) 100%);
+  pointer-events: none;
+}
+.tag-badges {
+  position: absolute; left: 12px; top: 12px; display:flex; gap:6px; flex-wrap:wrap; z-index:2;
+}
+.tag-badges .badge { opacity: 0.95; }
+.blog-card-body { padding: 18px; }
+.blog-card-title { font-size: 1.05rem; font-weight:700; margin-bottom:8px; }
+.blog-card-excerpt { color: #6c757d; line-height:1.6; }
+.blog-meta { display:flex; justify-content:space-between; align-items:center; margin-top:12px; }
+.read-badge { background:#1B78CE; color:white; padding:6px 10px; border-radius:18px; font-size:0.85rem; }
+
+@media (max-width: 767px) {
+  .blog-hero h1 { font-size: 1.5rem; }
+  .blog-card-img { height: 180px; }
+}
+
+/* Force three cards per row inside the blogs grid using CSS Grid so it's reliable
+   This is scoped to .blogs-grid only and won't affect other bootstrap grids */
+.blogs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+/* medium/ small screens: keep 3 columns down to 768px, below that use 2, below 576 use 1 */
+@media (max-width: 768px) {
+  .blogs-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 576px) {
+  .blogs-grid { grid-template-columns: repeat(1, 1fr); }
+}

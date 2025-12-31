@@ -1,0 +1,270 @@
+/* ClientReviews component styles */
+.client-reviews-section {
+  font-family: "Nunito Sans", system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial;
+  padding: 3.5rem 0;
+}
+
+.section-title {
+  font-size: 2.25rem;
+  font-weight: 900;
+  margin-bottom: 0.25rem;
+}
+.section-sub {
+  color: #6b7280;
+  font-size: 1rem;
+}
+
+/* Avatar controls removed — styles previously here were for the avatar column */
+
+.review-card {
+  position: relative;
+  background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+  border-radius: 18px;
+  padding: 2rem;
+  box-shadow: 0 20px 50px rgba(3,10,34,0.08);
+  overflow: hidden;
+}
+
+.quote-mark {
+  position: absolute;
+  width: 64px;
+  opacity: 0.08;
+}
+.quote-start { left: -10px; top: -10px; }
+.quote-end { right: -10px; bottom: -10px; transform: rotate(180deg); }
+
+.review-body { position: relative; z-index: 2; }
+.review-text {
+  font-size: 1.125rem;
+  color: #334155;
+  line-height: 1.9;
+  margin-bottom: 1.25rem;
+}
+
+.review-meta { margin-top: 0.5rem; }
+.review-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  object-fit: cover;
+  box-shadow: 0 8px 20px rgba(2,6,23,0.08);
+}
+.review-name { font-weight: 800; }
+.review-position { font-size: 0.9rem; color: #6b7280; }
+
+.small-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #e5e7eb;
+  border: none;
+  transition: transform 160ms ease, background 160ms ease;
+}
+.small-dot.active { background: #1b78ce; transform: scale(1.12); }
+
+/* Mobile avatar controls removed */
+
+@media (max-width: 991px) {
+  .avatars-list { flex-direction: row; }
+  .avatar-item img { width: 56px; height: 56px; }
+  .quote-mark { display: none; }
+  .review-card { padding: 1.25rem; }
+  .review-text { font-size: 1rem; }
+}
+/* Styles for ClientReviews component */
+.reviews-section {
+  font-family: 'Nunito Sans', sans-serif;
+  background: linear-gradient(180deg, #ffffff 0%, #fbfdff 100%);
+}
+
+.reviews-inner {
+  max-width: 1200px;
+  padding: 0 18px;
+}
+
+.testimonial-visual {
+  position: relative;
+  border-radius: 14px;
+  .testimonial-visual {
+    position: relative;
+    border-radius: 14px;
+    overflow: hidden;
+    height: 420px;
+  }
+
+  .visual-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.95) contrast(0.98);
+  }
+
+  .visual-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    background: linear-gradient(180deg, rgba(6,12,34,0.28) 0%, rgba(6,12,34,0) 50%);
+    color: white;
+    text-align: center;
+  }
+
+  .visual-quote {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin: 0 0 10px 0;
+  }
+
+  .quote-open, .quote-close {
+    width: 36px;
+    opacity: 0.95;
+  }
+
+  .reviews-title {
+    font-size: 1.75rem;
+    font-weight: 800;
+  }
+
+  .reviews-list {
+    position: relative;
+    min-height: 220px;
+  }
+
+  .review-card {
+    opacity: 0;
+    transform: translateY(12px) scale(0.99);
+    transition: opacity 0.45s ease, transform 0.45s ease;
+    background: transparent;
+  }
+
+  .review-card.prominent {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  .avatar-lg {
+    width: 72px;
+    height: 72px;
+    border-radius: 12px;
+    object-fit: cover;
+    box-shadow: 0 8px 22px rgba(2,6,23,0.09);
+  }
+
+  .big-quote {
+    font-size: 1.125rem;
+    color: #0f172a;
+    line-height: 1.6;
+    font-weight: 600;
+  }
+
+  .avatar-strip { display: flex; gap: 12px; align-items: center; }
+
+  .avatar-btn {
+    width: 56px;
+    height: 56px;
+    border-radius: 10px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    box-shadow: 0 6px 18px rgba(2,6,23,0.04);
+    overflow: hidden;
+  }
+
+  .avatar-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .avatar-btn.active { outline: 3px solid rgba(25,118,210,0.12); border-radius: 10px; }
+  .testimonial-visual { height: 300px; }
+  .reviews-inner { padding: 0 12px; }
+  .reviews-title { font-size: 1.5rem; }
+}
+
+@media (max-width: 576px) {
+  .testimonial-visual { height: 220px; }
+  .visual-quote { font-size: 0.98rem; }
+}
+
+/* 3-card round carousel styles */
+.carousel-3d {
+  position: relative;
+  perspective: 1400px;
+  height: 520px; /* increased height for larger cards */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.carousel-stage {
+  position: relative;
+  width: 1100px; /* larger stage so 3 larger cards fit comfortably */
+  height: 100%;
+}
+.card-3d {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-style: preserve-3d;
+  transition: transform 700ms cubic-bezier(.22,.9,.34,1), opacity 500ms ease;
+  width: 460px; /* larger card width */
+  max-width: 92%;
+  transform-origin: center center;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 28px 60px rgba(2,6,23,0.10);
+  padding: 1.75rem;
+  opacity: 0;
+  pointer-events: none;
+}
+.card-inner { display: flex; flex-direction: column; height: 100%; }
+.card-content { flex: 1 1 auto; }
+.card-meta { margin-top: 1rem; display:flex; align-items:center; }
+
+.card-center {
+  transform: translate(-50%, -50%) translateZ(0) scale(1);
+  z-index: 3;
+  opacity: 1;
+  pointer-events: auto;
+}
+.card-left {
+  transform: translate(-145%, -50%) translateZ(-170px) rotateY(26deg) scale(0.9);
+  z-index: 2;
+  opacity: 0.96;
+}
+.card-right {
+  transform: translate(25%, -50%) translateZ(-170px) rotateY(-26deg) scale(0.9);
+  z-index: 2;
+  opacity: 0.96;
+}
+.card-hidden {
+  transform: translate(-50%, 10%) translateZ(-280px) scale(0.80);
+  opacity: 0;
+}
+
+.review-text { font-size: 1.05rem; color: #102034; line-height: 1.7; }
+.review-avatar { width: 48px; height: 48px; border-radius: 999px; object-fit: cover; }
+.review-name { font-weight: 800; }
+.review-position { font-size: 0.85rem; color: #6b7280; }
+
+.carousel-controls { display: none; }
+
+@media (max-width: 1200px) {
+  .carousel-stage { width: 900px; }
+  .card-3d { width: 420px; }
+  .carousel-3d { height: 440px; }
+}
+
+@media (max-width: 992px) {
+  .carousel-stage { width: 720px; }
+  .card-3d { width: 360px; }
+  .carousel-3d { height: 380px; }
+}
+
+@media (max-width: 576px) {
+  .carousel-stage { width: 100%; }
+  .card-3d { position: relative; transform: none !important; opacity: 1 !important; width: 100%; max-width: 100%; pointer-events: auto; box-shadow: none; padding: 1rem; }
+  .carousel-controls .ctrl { display: none; }
+  .carousel-3d { height: auto; padding: 0 12px; }
+  .review-text { font-size: 1rem; }
+}

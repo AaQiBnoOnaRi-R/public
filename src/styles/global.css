@@ -1,0 +1,109 @@
+body {
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+  
+/* For larger screens, add space for the fixed sidebar */
+@media (min-width: 768px) {
+  .content-wrapper {
+    margin-left: 240px; /* same as sidebar width */
+  }
+}
+
+/* On small screens, no margin needed */
+@media (max-width: 767px) {
+  .content-wrapper {
+    margin-left: 0;
+  }
+}
+
+.active-link {
+  background-color: #0d6efd;    
+  color: #fff !important;       
+  border-radius: 0.375rem;       
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  text-decoration: none;
+}
+
+.nav-link.active,
+.active-link {
+  background-color: #0d6efd !important;
+  color: #fff !important;
+  border-radius: 0.375rem;
+}
+
+/* Reduce surrounding whitespace so pages feel more filled on laptop/desktop */
+.container,
+.container-fluid {
+  /* remove horizontal container padding so sections align with edges of the layout */
+  padding-left: 0rem !important;
+  padding-right: 0rem !important;
+}
+
+/* Slightly increase container max width so content uses more horizontal space */
+@media (min-width: 1200px) {
+  /* Increase container max width so centered content uses more horizontal space */
+  .container {
+    max-width: 1320px;
+  }
+}
+
+/* For extra-large screens, allow more width */
+@media (min-width: 1400px) {
+  .container { max-width: 1500px; }
+}
+
+/* Slightly reduce container-fluid padding on very large screens */
+@media (min-width: 1600px) {
+  .container-fluid { padding-left: 0.5rem !important; padding-right: 0.5rem !important; }
+}
+
+/* Reduce common spacing utilities to make the layout denser */
+.my-5 { margin-top: 1.5rem !important; margin-bottom: 1.5rem !important; }
+.py-5 { padding-top: 1.5rem !important; padding-bottom: 1.5rem !important; }
+.mb-5 { margin-bottom: 1.25rem !important; }
+.mt-5 { margin-top: 1.25rem !important; }
+
+/* Reduce default row gutters slightly to pack cards closer */
+.row.g-4 { gap: 1rem !important; }
+
+/* Glow button effect - same as hero section */
+.glow-btn {
+  background: #1B78CE;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  font-weight: 700;
+  box-shadow: 0 12px 28px rgba(27,120,206,0.16);
+  position: relative;
+  z-index: 1;
+  transition: transform 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
+}
+
+.glow-btn::after {
+  content: '';
+  position: absolute;
+  inset: -10px;
+  border-radius: 999px;
+  background: radial-gradient(circle at center, rgba(11,64,108,0.32), rgba(11,64,108,0.14) 40%, transparent 60%);
+  filter: blur(14px);
+  opacity: 1;
+  z-index: -1;
+  transition: opacity 200ms ease, transform 200ms ease;
+  pointer-events: none;
+}
+
+.glow-btn:hover,
+.glow-btn:focus {
+  transform: translateY(-3px);
+  box-shadow: 0 28px 64px rgba(11,64,108,0.32);
+  color: #fff;
+}
+
+.glow-btn:hover::after,
+.glow-btn:focus::after {
+  opacity: 1;
+  transform: scale(1.02);
+}

@@ -1,0 +1,80 @@
+/* Card button styles to improve prominence while keeping blue theme */
+.card-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease, opacity 160ms ease;
+}
+
+/* theme variables for cards */
+:root{
+  --primary: #1B78CE; /* site primary blue */
+  --accent: #f6b21a;  /* site accent yellow */
+  --dark: #08323a;    /* dark text */
+  --muted: #4b5563;   /* muted text */
+}
+
+.card-action-btn.primary {
+  background: #1B78CE; /* primary brand color */
+  color: #fff;
+  border: none;
+  box-shadow: 0 8px 22px rgba(27,120,206,0.18);
+}
+
+.card-action-btn.primary:hover,
+.card-action-btn.primary:focus {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 36px rgba(27,120,206,0.24);
+  opacity: 0.98;
+}
+
+.card-action-btn.secondary {
+  background: #ffffff;
+  color: #333;
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: 0 6px 16px rgba(16,24,40,0.04);
+}
+
+.card-action-btn.secondary:hover,
+.card-action-btn.secondary:focus {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(16,24,40,0.06);
+}
+
+.card-action-btn.btn-sm { padding: 0.34rem 0.8rem; font-size: 0.92rem; }
+.card-action-btn.btn-lg { padding: 0.7rem 1.2rem; font-size: 1.05rem; }
+
+/* Compact card styles for homepage preview cards */
+.package-link { color: inherit; }
+.compact-card { max-width: 520px; }
+.compact-card .card-img-top { height: 170px; }
+.compact-card .card-title { font-size: 1.2rem; }
+.compact-card .badge { border-radius: 6px; padding: 0.35rem 0.55rem; }
+.card-meta .small { display: block; }
+.rating { letter-spacing: 0.06em; }
+
+/* New package card design matching provided mock */
+.package-card { max-width: 380px; border-radius: 16px; overflow: hidden; }
+.package-card .card-body { padding: 26px; }
+.package-card .pkg-title { text-align: center; font-weight: 800; font-size: 1.35rem; color: var(--dark); }
+.package-card .pkg-sub { text-align: center; color: var(--muted); margin-bottom: 18px; }
+.package-card .pkg-price-wrap { display:flex; justify-content:center; margin: 14px 0; }
+.package-card .pkg-price { background:var(--primary); color:#fff; padding: 14px 28px; border-radius:10px; min-width: 220px; display:inline-block; text-align:center; }
+.package-card .pkg-price .amount { color:#fff; font-weight:800; font-size:1.6rem; }
+.package-card .pkg-price .per { color:#fff; margin-left:6px; font-weight:700; }
+
+.package-card .pkg-features { background:#f1f5f6; border-radius:12px; padding:20px; margin-top:16px; border:1px solid rgba(16,24,40,0.04); }
+.package-card .feature-item { display:flex; gap:12px; align-items:flex-start; margin-bottom:12px; color:var(--dark); }
+.package-card .feature-item svg { flex:0 0 20px; color: var(--primary); }
+
+.package-card .book-row { display:flex; justify-content:center; margin-top:14px; }
+.book-pill { background:var(--primary); color:#ffffff; padding:12px 28px; border-radius:28px; font-weight:700; display:inline-flex; align-items:center; gap:12px; box-shadow: 0 8px 18px rgba(27,120,206,0.16); border: none; }
+.book-pill svg { background: #ffffff; border-radius:50%; padding:6px; width:34px; height:34px; color: var(--primary); }
+
+@media (max-width: 768px){
+  .package-card{ max-width:100%; }
+}
