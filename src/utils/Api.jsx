@@ -5,7 +5,7 @@ import axios from "axios";
 // 2) else when running in Vite dev mode (import.meta.env.DEV) default to local backend
 // 3) otherwise fall back to production API
 const baseURL = import.meta.env.VITE_API_BASE
-  || (import.meta.env.DEV ? 'http://127.0.0.1:8000//api' : 'http://127.0.0.1:8000/api');
+  || (import.meta.env.DEV ? 'https://api.saer.pk//api' : 'https://api.saer.pk/api');
 
 const api = axios.create({
   baseURL,

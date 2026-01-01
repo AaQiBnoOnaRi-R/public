@@ -24,7 +24,7 @@ const PublicPayment = () => {
         try {
             // Update booking status to Confirmed using the confirm endpoint
             const response = await axios.post(
-                `http://127.0.0.1:8000/api/public/booking-details/${bookingData.id}/confirm/`
+                `https://api.saer.pk/api/public/booking-details/${bookingData.id}/confirm/`
             );
 
             console.log('Booking confirmed:', response.data);
