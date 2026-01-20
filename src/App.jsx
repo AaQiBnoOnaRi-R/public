@@ -3,8 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import "./index.css";
 import { Container } from "react-bootstrap";
 
-import Login from "./pages/user/Login";
-import Signup from "./pages/user/Signup";
+import Profile from "./pages/user/Profile";
 import Home from "./pages/user/Home";
 import AllPackages from "./pages/user/AllPackages";
 import PackageDetail from "./pages/user/PackageDetail";
@@ -35,8 +34,7 @@ function App() {
           <Route path="/blogs" element={<BlogList />} />
           <Route path="/blogs/:slug" element={<BlogDetail />} />
           <Route path="/orders" element={<OrdersStatus />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/signup" element={<Signup />} />
+          <Route path="/profile" element={<Profile />} />
         </Routes>
       </Container>
     </div>

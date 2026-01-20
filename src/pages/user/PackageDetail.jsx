@@ -7,7 +7,7 @@ import Navbar from '../../components/Navbar';
 import Footer from '../../components/Footer';
 import img1 from '../../assets/image2.jpg';
 
-const API_BASE_URL = 'https://api.saer.pk';
+const API_BASE_URL = 'https://b2bapi.saer.pk/';
 
 const PackageDetail = () => {
     const { id } = useParams();

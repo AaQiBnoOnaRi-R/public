@@ -36,7 +36,7 @@ const PackageBooking = () => {
         "Yemen"
     ];
 
-    const API_BASE_URL = 'https://api.saer.pk';
+    const API_BASE_URL = 'https://b2bapi.saer.pk/';
 
     // Room type definitions (passengers per room)
     const bedsPerRoomType = {

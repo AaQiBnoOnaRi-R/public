@@ -1,9 +1,22 @@
-import React from "react";
+import React, { useState } from "react";
 import { Navbar, Nav, Container, Offcanvas } from "react-bootstrap";
 import { Link } from "react-router-dom";
+import { User } from "lucide-react";
 import logo from "../assets/logo.png";
+import AuthModal from "./AuthModal";
+import ProfilePromptModal from "./ProfilePromptModal";
+import PartnerSignupModal from "./PartnerSignupModal";
 
 const Navbar1 = () => {
+  const [showAuthModal, setShowAuthModal] = useState(false);
+  const [showProfilePrompt, setShowProfilePrompt] = useState(false);
+  const [showPartnerModal, setShowPartnerModal] = useState(false);
+
+  const handleAuthSuccess = () => {
+    setShowAuthModal(false);
+    setShowProfilePrompt(true);
+  };
+
   return (
     <>
       <style>{`
@@ -71,7 +84,31 @@ const Navbar1 = () => {
         .offcanvas-body .nav-link:hover {
           background-color: #f0f8ff;
           color: #1b78ce !important;
-          transform: translateX(5px);
+        }
+        
+        /* Profile Icon Button */
+        .profile-icon-btn {
+          background: linear-gradient(135deg, #1B78CE 0%, #1557a0 100%);
+          border: none;
+          border-radius: 50%;
+          width: 45px;
+          height: 45px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: white;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          box-shadow: 0 4px 12px rgba(27, 120, 206, 0.3);
+        }
+        
+        .profile-icon-btn:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 6px 16px rgba(27, 120, 206, 0.4);
+        }
+        
+        .profile-icon-btn:active {
+          transform: translateY(0);
         }
       `}</style>
       <Navbar expand="lg" className="navbar-transparent fixed-top">
@@ -96,18 +133,71 @@ const Navbar1 = () => {
               </Offcanvas.Title>
             </Offcanvas.Header>
             <Offcanvas.Body>
-              <Nav className="flex-column flex-lg-row justify-content-end flex-grow-1 pe-3 fw-medium">
+              <Nav className="flex-column flex-lg-row justify-content-end align-items-lg-center flex-grow-1 pe-3 fw-medium">
                 <Nav.Link as={Link} to="/" className="mx-lg-2" style={{ color: '#1a1a1a' }}>Home</Nav.Link>
                 <Nav.Link as={Link} to="/partners" className="mx-lg-2" style={{ color: '#1a1a1a' }}>Our Partner</Nav.Link>
                 <Nav.Link as={Link} to="/packages" className="mx-lg-2" style={{ color: '#1a1a1a' }}>All Packages</Nav.Link>
                 <Nav.Link as={Link} to="/blogs" className="mx-lg-2" style={{ color: '#1a1a1a' }}>Blogs</Nav.Link>
                 <Nav.Link as={Link} to="/orders" className="mx-lg-2" style={{ color: '#1a1a1a' }}>Orders Status</Nav.Link>
                 <Nav.Link as={Link} to="/contact" className="mx-lg-2" style={{ color: '#1a1a1a' }}>Contact</Nav.Link>
+
+                {/* Become a Partner Button */}
+                <button
+                  onClick={() => setShowPartnerModal(true)}
+                  className="btn btn-outline-primary mx-lg-2 fw-semibold"
+                  style={{
+                    borderColor: '#1B78CE',
+                    color: '#1B78CE',
+                    borderRadius: '8px',
+                    padding: '0.5rem 1.25rem',
+                    transition: 'all 0.3s ease'
+                  }}
+                  onMouseEnter={(e) => {
+                    e.target.style.background = '#1B78CE';
+                    e.target.style.color = 'white';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.target.style.background = 'transparent';
+                    e.target.style.color = '#1B78CE';
+                  }}
+                >
+                  Become a Partner
+                </button>
+
+                {/* Profile Icon */}
+                <div className="d-flex align-items-center mt-3 mt-lg-0 ms-lg-3">
+                  <button
+                    onClick={() => setShowAuthModal(true)}
+                    className="profile-icon-btn"
+                    aria-label="Sign In"
+                  >
+                    <User size={24} />
+                  </button>
+                </div>
               </Nav>
             </Offcanvas.Body>
           </Navbar.Offcanvas>
         </Container>
       </Navbar>
+
+      {/* Auth Modal */}
+      <AuthModal
+        isOpen={showAuthModal}
+        onClose={() => setShowAuthModal(false)}
+        onSuccess={handleAuthSuccess}
+      />
+
+      {/* Profile Prompt Modal */}
+      <ProfilePromptModal
+        isOpen={showProfilePrompt}
+        onClose={() => setShowProfilePrompt(false)}
+      />
+
+      {/* Partner Signup Modal */}
+      <PartnerSignupModal
+        isOpen={showPartnerModal}
+        onClose={() => setShowPartnerModal(false)}
+      />
     </>
   );
 };

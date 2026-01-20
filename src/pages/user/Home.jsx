@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Container, Row, Col, Card, Button } from "react-bootstrap";
 import Navbar from "../../components/Navbar";
+import HeroBooking from "../../components/HeroBooking";
 import UmrahPackageCard from "../../components/UmrahPackageCard";
 import UmrahPackageCard1 from "../../components/UmrahPackageCard1";
 import img1 from "../../assets/image2.jpg";
@@ -46,67 +47,9 @@ const Home = () => {
 
   return (
     <div>
-      <div className="hero-section">
-        {/* Background layers: previous (fades out) and current */}
-        {prev !== null && (
-          <div
-            className={`hero-bg-layer prev ${sliding ? 'exiting' : ''}`}
-            style={{ backgroundImage: `url(${images[prev]})` }}
-          />
-        )}
-        <div
-          className={`hero-bg-layer current ${sliding ? 'entering' : ''}`}
-          style={{ backgroundImage: `url(${images[current]})` }}
-        />
+      <Navbar />
+      <HeroBooking />
 
-        {/* Overlay placed above background layers but below content so content/pane images are not dimmed */}
-        <div className="hero-overlay" />
-
-        <Container>
-          <Navbar />
-          <Row className="mt-5 py-4 align-items-center">
-            <Col md={5} style={{ fontFamily: "Nunito Sans, sans-serif" }}>
-              <h1 className="hero-heading mt-5">
-                Solution for The <br /> Hajj & Umrah
-              </h1>
-
-              <p className="hero-subtext mt-4">
-                Are you looking for amazing plane tickets and worry-free travel
-                arrangements? We provide trusted Umrah packages with flexible
-                dates, comfortable hotels, and complete transport.
-              </p>
-
-              <div className="mt-4">
-                <Button className="glow-btn rounded-pill hero-cta">
-                  Contact Us
-                </Button>
-              </div>
-            </Col>
-
-            <Col md={7} className="d-flex justify-content-end mt-4 mt-md-0">
-              <div style={{ maxWidth: 720, width: "100%" }}>
-                <div className="pane-slider" style={{ borderRadius: 18, overflow: 'hidden' }}>
-                  {/* prev image slides left when exiting */}
-                  {prev !== null && (
-                    <img
-                      src={images[prev]}
-                      alt="prev"
-                      className={`pane-img pane-prev ${sliding ? 'exiting' : ''}`}
-                    />
-                  )}
-
-                  {/* current image slides in from right */}
-                  <img
-                    src={images[current]}
-                    alt="current"
-                    className={`pane-img pane-current ${sliding ? 'entering' : ''}`}
-                  />
-                </div>
-              </div>
-            </Col>
-          </Row>
-        </Container>
-      </div>
       <Container fluid className="px-5">
         {/* Package */}
         <Row>

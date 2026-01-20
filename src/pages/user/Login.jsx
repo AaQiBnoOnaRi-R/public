@@ -92,80 +92,114 @@ const Login = () => {
             Login to continue
           </h2>
 
-          {/* <div className="d-flex justify-content-center align-items-center mb-4">
-            <button
-              type="submit"
-              style={{ background: "#0869FB" }}
-              className="btn rounded py-2 px-5 text-white"
-            >
-              Sign-In as Admin
-            </button>
-          </div> */}
-
           {error && <div className="alert alert-danger">{error}</div>}
           {success && <div className="alert alert-success">{success}</div>}
 
           <form onSubmit={handleSubmit}>
-            <div className="mb-3">
-              <fieldset
-                className="border p-2 rounded mb-3"
-                style={{ paddingTop: "0.5rem", paddingBottom: "0.5rem" }}
-              >
-                <legend
-                  className="float-none w-auto px-1 fs-6"
-                  style={{
-                    marginBottom: "0.25rem",
-                    fontSize: "0.9rem",
-                    lineHeight: "-1",
-                  }}
-                >
-                  Email address
-                </legend>
-                <input
-                  type="email"
-                  className="form-control rounded shadow-none border-0 px-1 py-2"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                  placeholder="bhullar@gmail.com"
-                />
-              </fieldset>
+            <style>{`
+              .modern-input-group {
+                position: relative;
+                margin-bottom: 1.5rem;
+              }
+              
+              .modern-input {
+                width: 100%;
+                padding: 14px 16px 14px 16px;
+                font-size: 15px;
+                border: 2px solid #0000009c;
+                border-radius: 12px;
+                outline: none;
+                background: transparent !important;
+                transition: all 0.3s ease;
+              }
+              
+              .modern-input:focus {
+                border-color: #1B78CE;
+                background: transparent !important;
+              }
+              
+              .modern-input::placeholder {
+                color: transparent;
+              }
+              
+              .modern-label {
+                position: absolute;
+                left: 16px;
+                top: 15px;
+                font-size: 15px;
+                color: #6c757d;
+                pointer-events: none;
+                transition: all 0.3s ease;
+                background: transparent;
+                padding: 0 4px;
+              }
+              
+              .modern-input:focus + .modern-label,
+              .modern-input:not(:placeholder-shown) + .modern-label {
+                top: -10px;
+                left: 12px;
+                font-size: 12px;
+                color: #1B78CE;
+                background: #F2F9FF;
+                font-weight: 600;
+              }
+              
+              .password-wrapper {
+                position: relative;
+              }
+              
+              .password-toggle {
+                position: absolute;
+                right: 16px;
+                top: 50%;
+                transform: translateY(-50%);
+                cursor: pointer;
+                color: #6c757d;
+              }
+            `}</style>
+
+            {/* Email */}
+            <div className="modern-input-group">
+              <input
+                type="email"
+                className="modern-input"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                placeholder="bhullar@gmail.com"
+                id="email"
+              />
+              <label htmlFor="email" className="modern-label">
+                Email address
+              </label>
             </div>
 
-            <div className="mb-3 position-relative">
-              <fieldset
-                className="border p-2 rounded mb-3 position-relative"
-                style={{ paddingTop: "0.3rem", paddingBottom: "0.3rem" }}
-              >
-                <legend
-                  className="float-none w-auto px-1 fs-6"
-                  style={{
-                    marginBottom: "0.1rem",
-                    fontSize: "0.9rem",
-                    lineHeight: "1",
-                  }}
-                >
-                  Password
-                </legend>
+            {/* Password */}
+            <div className="modern-input-group">
+              <div className="password-wrapper">
                 <input
                   type={showPassword ? "text" : "password"}
-                  className="form-control rounded shadow-none border-0 px-2 py-2"
+                  className="modern-input"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
                   placeholder="********"
+                  id="password"
+                  style={{ paddingRight: "45px" }}
                 />
+                <label htmlFor="password" className="modern-label">
+                  Password
+                </label>
                 <span
-                  className="position-absolute top-50 end-0 translate-middle-y pe-3"
-                  style={{ cursor: "pointer" }}
+                  className="password-toggle"
                   onClick={() => setShowPassword(!showPassword)}
                 >
                   {showPassword ? <Eye size={18} /> : <EyeOff size={18} />}
                 </span>
-              </fieldset>
+              </div>
             </div>
 
-            {/* ✅ Remember Me & Forgot Password */}
+            {/* Remember Me & Forgot Password */}
             <div className="d-flex justify-content-between align-items-center mb-3">
               <div className="form-check">
                 <input
@@ -188,8 +222,15 @@ const Login = () => {
 
             <button
               type="submit"
-              className="btn w-100 rounded py-2 mt-2"
-              style={{ background: "#1B78CE", color: "white" }}
+              className="btn w-100 rounded-pill py-3 mt-2"
+              style={{
+                background: "#1B78CE",
+                color: "white",
+                fontWeight: "600",
+                fontSize: "16px",
+                border: "none",
+                boxShadow: "0 4px 12px rgba(27, 120, 206, 0.3)"
+              }}
             >
               Login
             </button>

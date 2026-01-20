@@ -30,7 +30,7 @@ const AllPackages = () => {
   const packagesGridRef = useScrollReveal();
 
   // API Configuration
-  const API_BASE_URL = "https://api.saer.pk";
+  const API_BASE_URL = "https://b2bapi.saer.pk/";
 
   // Fetch packages from API
   useEffect(() => {

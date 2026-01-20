@@ -36,7 +36,7 @@ const UmrahPackageCard = () => {
         const [packageRes, hotelsRes, ticketsRes, airlinesRes] =
           await Promise.all([
             axios.get(
-              `https://api.saer.pk/api/umrah-packages/?organization=${orgId}`,
+              `https://b2bapi.saer.pk/api/umrah-packages/?organization=${orgId}`,
               {
                 // params: { organization: organizationId },
                 headers: {
@@ -45,21 +45,21 @@ const UmrahPackageCard = () => {
                 },
               }
             ),
-            axios.get("https://api.saer.pk/api/hotels/", {
+            axios.get("https://b2bapi.saer.pk/api/hotels/", {
               params: { organization: orgId },
               headers: {
                 Authorization: `Bearer ${token}`,
                 "Content-Type": "application/json",
               },
             }),
-            axios.get("https://api.saer.pk/api/tickets/", {
+            axios.get("https://b2bapi.saer.pk/api/tickets/", {
               params: { organization: orgId },
               headers: {
                 Authorization: `Bearer ${token}`,
                 "Content-Type": "application/json",
               },
             }),
-            axios.get("https://api.saer.pk/api/airlines/", {
+            axios.get("https://b2bapi.saer.pk/api/airlines/", {
               params: { organization: orgId },
               headers: {
                 Authorization: `Bearer ${token}`,

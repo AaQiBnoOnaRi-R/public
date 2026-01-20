@@ -12,7 +12,7 @@ const BookingOverview = () => {
     const [submitting, setSubmitting] = useState(false);
     const [error, setError] = useState(null);
 
-    const API_BASE_URL = 'https://api.saer.pk';
+    const API_BASE_URL = 'https://b2bapi.saer.pk/';
 
     // Room type definitions
     const bedsPerRoomType = {

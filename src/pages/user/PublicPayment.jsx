@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { Container, Row, Col, Card, Button } from "react-bootstrap";
+import React, { useState, useEffect } from "react";
+import { Container, Row, Col, Card, Button, Form } from "react-bootstrap";
 import { useLocation, useNavigate } from "react-router-dom";
 import axios from "axios";
 
@@ -9,6 +9,9 @@ const PublicPayment = () => {
     const { bookingData, packageData, totalAmount } = location.state || {};
 
     const [isConfirming, setIsConfirming] = useState(false);
+    const [paymentMethod, setPaymentMethod] = useState("cash");
+    const [agencyCredit, setAgencyCredit] = useState(null);
+    const [loadingCredit, setLoadingCredit] = useState(true);
 
     if (!bookingData || !packageData) {
         return (
@@ -19,12 +22,62 @@ const PublicPayment = () => {
         );
     }
 
+    // Fetch agency credit limit
+    useEffect(() => {
+        const fetchAgencyCredit = async () => {
+            try {
+                const token = localStorage.getItem('accessToken');
+                if (!token) {
+                    setLoadingCredit(false);
+                    return;
+                }
+
+                // Decode token to get user/agency ID
+                const base64Url = token.split('.')[1];
+                const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+                const payload = JSON.parse(window.atob(base64));
+                const userId = payload.user_id || payload.id;
+
+                if (!userId) {
+                    setLoadingCredit(false);
+                    return;
+                }
+
+                // Fetch user/agency details
+                const response = await axios.get(`https://b2bapi.saer.pk/api/users/${userId}/`, {
+                    headers: { Authorization: `Bearer ${token}` }
+                });
+
+                // Check if user has agency with credit limit
+                if (response.data.agency_id) {
+                    const agencyResponse = await axios.get(`https://b2bapi.saer.pk/api/agencies/${response.data.agency_id}/`, {
+                        headers: { Authorization: `Bearer ${token}` }
+                    });
+
+                    setAgencyCredit({
+                        credit_limit: agencyResponse.data.credit_limit || 0,
+                        credit_limit_days: agencyResponse.data.credit_limit_days || 0,
+                        credit_used: agencyResponse.data.credit_used || 0,
+                        available_credit: (agencyResponse.data.credit_limit || 0) - (agencyResponse.data.credit_used || 0)
+                    });
+                }
+            } catch (error) {
+                console.error('Error fetching agency credit:', error);
+            } finally {
+                setLoadingCredit(false);
+            }
+        };
+
+        fetchAgencyCredit();
+    }, []);
+
     const handleConfirmBooking = async () => {
         setIsConfirming(true);
         try {
             // Update booking status to Confirmed using the confirm endpoint
             const response = await axios.post(
-                `https://api.saer.pk/api/public/booking-details/${bookingData.id}/confirm/`
+                `https://b2bapi.saer.pk/api/public/booking-details/${bookingData.id}/confirm/`,
+                { payment_method: paymentMethod }
             );
 
             console.log('Booking confirmed:', response.data);
@@ -33,12 +86,13 @@ const PublicPayment = () => {
             navigate('/booking-confirmation', {
                 state: {
                     bookingData: response.data,
-                    packageData: packageData
+                    packageData: packageData,
+                    paymentMethod: paymentMethod
                 }
             });
         } catch (error) {
             console.error('Error confirming booking:', error);
-            alert('Failed to confirm booking. Please try again.');
+            alert(error.response?.data?.detail || 'Failed to confirm booking. Please try again.');
         } finally {
             setIsConfirming(false);
         }
@@ -212,39 +266,145 @@ const PublicPayment = () => {
                         </Card.Body>
                     </Card>
 
-                    {/* Payment Instructions */}
-                    <h5 className="mb-3 fw-bold">Payment Instructions</h5>
+                    {/* Payment Method Selection */}
+                    <h5 className="mb-3 fw-bold">Select Payment Method</h5>
                     <Card className="mb-4">
                         <Card.Body>
-                            <div className="alert alert-info">
-                                <h6 className="fw-bold">How to Complete Payment:</h6>
-                                <ol className="mb-0">
-                                    <li>Transfer the total amount to our company bank account</li>
-                                    <li>Keep the payment receipt/slip for your records</li>
-                                    <li>Click "Confirm Booking" below to finalize your booking</li>
-                                    <li>Our team will contact you shortly to verify payment</li>
-                                </ol>
-                            </div>
+                            <Form>
+                                <Form.Check
+                                    type="radio"
+                                    id="payment-cash"
+                                    name="paymentMethod"
+                                    label={
+                                        <div>
+                                            <strong>Cash / Bank Transfer</strong>
+                                            <div className="small text-muted">Pay via bank transfer and confirm booking</div>
+                                        </div>
+                                    }
+                                    checked={paymentMethod === "cash"}
+                                    onChange={() => setPaymentMethod("cash")}
+                                    className="mb-3"
+                                />
 
-                            <div className="mt-3">
-                                <h6 className="fw-bold">Bank Account Details:</h6>
-                                <div className="p-3 bg-light rounded">
-                                    <div className="mb-2">
-                                        <strong>Bank Name:</strong> [Your Bank Name]
+                                <Form.Check
+                                    type="radio"
+                                    id="payment-credit"
+                                    name="paymentMethod"
+                                    label={
+                                        <div>
+                                            <strong>Pay with Credit</strong>
+                                            <div className="small text-muted">
+                                                {loadingCredit ? (
+                                                    "Loading credit information..."
+                                                ) : agencyCredit && agencyCredit.credit_limit > 0 ? (
+                                                    <>
+                                                        Available Credit: Rs. {agencyCredit.available_credit.toLocaleString()}
+                                                        {agencyCredit.available_credit < totalAmount && (
+                                                            <span className="text-danger d-block">
+                                                                Insufficient credit for this booking
+                                                            </span>
+                                                        )}
+                                                    </>
+                                                ) : (
+                                                    <span className="text-muted">No credit limit available</span>
+                                                )}
+                                            </div>
+                                        </div>
+                                    }
+                                    checked={paymentMethod === "credit"}
+                                    onChange={() => setPaymentMethod("credit")}
+                                    disabled={!agencyCredit || agencyCredit.credit_limit === 0 || agencyCredit.available_credit < totalAmount}
+                                />
+
+                                {paymentMethod === "credit" && agencyCredit && (
+                                    <div className="mt-3 p-3 bg-light rounded">
+                                        <h6 className="fw-bold mb-2">Credit Details</h6>
+                                        <div className="d-flex justify-content-between mb-1">
+                                            <span>Total Credit Limit:</span>
+                                            <span className="fw-bold">Rs. {agencyCredit.credit_limit.toLocaleString()}</span>
+                                        </div>
+                                        <div className="d-flex justify-content-between mb-1">
+                                            <span>Credit Used:</span>
+                                            <span className="text-danger">Rs. {agencyCredit.credit_used.toLocaleString()}</span>
+                                        </div>
+                                        <div className="d-flex justify-content-between mb-1">
+                                            <span>Available Credit:</span>
+                                            <span className="text-success fw-bold">Rs. {agencyCredit.available_credit.toLocaleString()}</span>
+                                        </div>
+                                        <hr />
+                                        <div className="d-flex justify-content-between">
+                                            <span>Booking Amount:</span>
+                                            <span className="fw-bold">Rs. {totalAmount.toLocaleString()}</span>
+                                        </div>
+                                        <div className="d-flex justify-content-between">
+                                            <span>Remaining Credit After Booking:</span>
+                                            <span className={`fw-bold ${(agencyCredit.available_credit - totalAmount) >= 0 ? 'text-success' : 'text-danger'}`}>
+                                                Rs. {(agencyCredit.available_credit - totalAmount).toLocaleString()}
+                                            </span>
+                                        </div>
+                                        <div className="mt-2 small text-muted">
+                                            Payment due in {agencyCredit.credit_limit_days} days
+                                        </div>
                                     </div>
-                                    <div className="mb-2">
-                                        <strong>Account Title:</strong> [Your Company Name]
-                                    </div>
-                                    <div className="mb-2">
-                                        <strong>Account Number:</strong> [Account Number]
-                                    </div>
-                                    <div className="mb-2">
-                                        <strong>IBAN:</strong> [IBAN Number]
-                                    </div>
-                                </div>
-                            </div>
+                                )}
+                            </Form>
                         </Card.Body>
                     </Card>
+
+                    {/* Payment Instructions */}
+                    {paymentMethod === "cash" && (
+                        <>
+                            <h5 className="mb-3 fw-bold">Payment Instructions</h5>
+                            <Card className="mb-4">
+                                <Card.Body>
+                                    <div className="alert alert-info">
+                                        <h6 className="fw-bold">How to Complete Payment:</h6>
+                                        <ol className="mb-0">
+                                            <li>Transfer the total amount to our company bank account</li>
+                                            <li>Keep the payment receipt/slip for your records</li>
+                                            <li>Click "Confirm Booking" below to finalize your booking</li>
+                                            <li>Our team will contact you shortly to verify payment</li>
+                                        </ol>
+                                    </div>
+
+                                    <div className="mt-3">
+                                        <h6 className="fw-bold">Bank Account Details:</h6>
+                                        <div className="p-3 bg-light rounded">
+                                            <div className="mb-2">
+                                                <strong>Bank Name:</strong> [Your Bank Name]
+                                            </div>
+                                            <div className="mb-2">
+                                                <strong>Account Title:</strong> [Your Company Name]
+                                            </div>
+                                            <div className="mb-2">
+                                                <strong>Account Number:</strong> [Account Number]
+                                            </div>
+                                            <div className="mb-2">
+                                                <strong>IBAN:</strong> [IBAN Number]
+                                            </div>
+                                        </div>
+                                    </div>
+                                </Card.Body>
+                            </Card>
+                        </>
+                    )}
+
+                    {paymentMethod === "credit" && (
+                        <>
+                            <h5 className="mb-3 fw-bold">Credit Payment</h5>
+                            <Card className="mb-4">
+                                <Card.Body>
+                                    <div className="alert alert-success">
+                                        <h6 className="fw-bold">Credit Payment Selected</h6>
+                                        <p className="mb-0">
+                                            Your booking amount will be deducted from your credit limit.
+                                            Payment is due within {agencyCredit?.credit_limit_days || 0} days.
+                                        </p>
+                                    </div>
+                                </Card.Body>
+                            </Card>
+                        </>
+                    )}
 
                     {/* Total Payment Section */}
                     <Card className="mb-4 p-3">
@@ -282,8 +442,8 @@ const PublicPayment = () => {
                         </Button>
                     </div>
                 </div>
-            </Container>
-        </div>
+            </Container >
+        </div >
     );
 };
 
